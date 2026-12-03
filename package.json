@@ -12,6 +12,7 @@
     "typecheck": "tsc -b",
     "preview": "vite preview",
     "assets": "node scripts/copy-assets.mjs",
+    "pack:offline": "npm run build && node scripts/pack-offline.mjs",
     "shoot": "playwright test"
   },
   "dependencies": {

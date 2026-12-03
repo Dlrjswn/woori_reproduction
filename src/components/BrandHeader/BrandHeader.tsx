@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { demoLogout, useDemoSession } from '../../auth/demoSession'
 import { NAV_MENU, type CategoryId, type MenuCategory } from '../../routes/menu'
 import { categoryOf, HOME_PATH, LOGIN_PATH } from '../../routes/screens'
+import { asset } from '../../lib/asset'
 import { ChatBubble, MenuLines } from '../icons'
 import MenuColumns from '../MenuColumns/MenuColumns'
 import styles from './BrandHeader.module.css'
@@ -47,7 +48,7 @@ export default function BrandHeader({ onOpenAllMenu, allMenuOpen }: Props) {
     <header className={styles.header}>
       <div className={styles.inner}>
         <Link to={HOME_PATH} className={styles.logo}>
-          <img src="/assets/logo/woorisaengmyeong.png" alt="우리생명" width={131} height={42} />
+          <img src={asset('logo/woorisaengmyeong.png')} alt="우리생명" width={131} height={42} />
         </Link>
 
         <nav className={styles.nav} aria-label="주 메뉴">

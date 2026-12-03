@@ -2,6 +2,7 @@ import { Fragment, useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { COMPANY_LEGAL } from '../../mocks/company'
 import { FOOTER_CONTACTS, FOOTER_EXPANDERS, FOOTER_POLICY_LINKS, FOOTER_SHORTCUTS, GROUP_SITE } from '../../routes/footer'
+import { asset } from '../../lib/asset'
 import { ChevronRight, External, PhoneBadge, Plus } from '../icons'
 import styles from './SiteFooter.module.css'
 
@@ -74,7 +75,7 @@ export default function SiteFooter() {
             ))}
           </nav>
           <div className={styles.group}>
-            <img src="/assets/logo/woorifg-white.png" alt="우리금융그룹" width={112} height={21} />
+            <img src={asset('logo/woorifg-white.png')} alt="우리금융그룹" width={112} height={21} />
             <a href={GROUP_SITE.href} target="_blank" rel="noopener noreferrer">
               <span>{GROUP_SITE.label}</span>
               <span className="sr-only"> (새 창)</span>
