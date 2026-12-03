@@ -1,7 +1,7 @@
 // 인터넷·Node가 없는 Windows PC에서 볼 수 있도록 묶음을 만든다.
 // 결과: offline-package/ (site/ = 빌드 결과, 실행.bat + serve.ps1 = PowerShell 웹서버)
 // 사용: npm run pack:offline  → offline-package 폴더를 통째로 옮겨 실행.bat 더블클릭
-import { cpSync, existsSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -15,7 +15,9 @@ if (!existsSync(join(dist, 'index.html'))) {
   process.exit(1)
 }
 
-rmSync(out, { recursive: true, force: true })
+// 폴더 자체는 남기고 안만 비운다. 탐색기나 실행 중인 서버가 폴더를 잡고 있어도 실패하지 않도록.
+mkdirSync(out, { recursive: true })
+for (const name of readdirSync(out)) rmSync(join(out, name), { recursive: true, force: true })
 cpSync(dist, join(out, 'site'), { recursive: true })
 cpSync(join(offline, 'serve.ps1'), join(out, 'serve.ps1'))
 cpSync(join(offline, '실행.bat'), join(out, '실행.bat'))
