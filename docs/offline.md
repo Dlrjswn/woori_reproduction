@@ -9,7 +9,8 @@ npm ci
 npm run pack:offline
 ```
 
-`offline-package/` 폴더가 생긴다 (git에는 올리지 않음).
+`offline-package/` 폴더가 생긴다. 내부망으로 옮기기 쉽도록 **이 폴더도 git에 커밋**한다
+(`.gitattributes`로 줄바꿈 변환 없이 저장). 화면 코드를 고치면 다시 만들어 함께 커밋해야 최신 상태가 유지된다.
 
 ```
 offline-package/
