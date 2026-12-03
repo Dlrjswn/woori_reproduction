@@ -1,0 +1,256 @@
+/* DS page-products 핵심 치수
+   본문 1232px(모바일 350px) / 그림 분류 7열·간격 16px(모바일 4열·8px) / 카드 3열·간격 24px
+   목록 제목 위 56px(모바일 40px)·카드 위 16px / 카드 본문 안쪽 24px 24px 0(모바일 16px 20px 0)·모서리 24px */
+.page {
+  width: var(--brand-container);
+  margin: 0 auto;
+  padding: 32px 0 56px;
+}
+
+.head {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.head h1 {
+  font-size: var(--fs-heading);
+  font-weight: 800;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  text-wrap: balance;
+}
+
+.head p {
+  margin-top: 8px;
+  color: var(--text-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+/* 분야 선택 알약 탭: 고른 탭만 text-strong 바탕·흰 글자 */
+.departments {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.departments button {
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--page);
+  color: var(--text-body);
+  font-size: var(--fs-body);
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-hover),
+    color var(--dur-hover);
+}
+
+.departments button:hover {
+  color: var(--text-strong);
+}
+
+.departments button[aria-selected='true'] {
+  border-color: var(--text-strong);
+  background: var(--text-strong);
+  color: #fff;
+}
+
+.categories {
+  margin-top: 40px;
+}
+
+.list {
+  margin-top: 56px;
+}
+
+.listHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.listHead h2 {
+  font-size: var(--fs-product-title);
+  font-weight: 700;
+  line-height: var(--lh-product-title);
+  letter-spacing: var(--ls-heading);
+}
+
+.listHead span {
+  flex: none;
+  color: var(--text-body);
+  font-size: var(--fs-caption);
+  white-space: nowrap;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.cards > li {
+  display: flex;
+  min-width: 0;
+}
+
+.cards > li > * {
+  flex: 1;
+}
+
+.dots {
+  display: none;
+}
+
+.moreWrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+/* 더보기: 높이 52px (DS c-ListStates) */
+.more {
+  min-width: 200px;
+  min-height: 52px;
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+
+.moreCount {
+  color: var(--text-body);
+  font-weight: 500;
+}
+
+/* 유의사항 */
+.notes {
+  margin-top: 56px;
+  color: var(--text-body);
+  font-size: var(--fs-caption);
+  line-height: 1.6;
+}
+
+.notes ul {
+  margin: 20px 0 12px;
+}
+
+.notes li {
+  position: relative;
+  padding-left: 12px;
+  line-height: 1.9;
+}
+
+.notes li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+}
+
+@media (max-width: 1100px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 24px 0 40px;
+  }
+
+  .head {
+    margin-top: 26px;
+  }
+
+  .departments {
+    margin-top: 22px;
+  }
+
+  .categories {
+    margin-top: 28px;
+  }
+
+  .list {
+    margin-top: 40px;
+  }
+
+  /* 가로 넘김: 좌우 24px 안쪽에서 카드 화면 너비 − 60px, 간격 12px, 다음 카드 24px 노출 */
+  .cards {
+    display: flex;
+    gap: 12px;
+    margin-inline: -20px;
+    padding: 4px 24px 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 24px;
+    scrollbar-width: none;
+  }
+
+  .cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cards > li {
+    flex: 0 0 calc(100vw - 60px);
+    scroll-snap-align: start;
+  }
+
+  /* 넘김 표시: 누름 영역 44px 버튼 안의 점. 현재 카드는 20px 파랑 막대 (모바일 캡처) */
+  .dots {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+  }
+
+  .dots button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--gray-200);
+    transition: width var(--dur-indicator) var(--ease-standard);
+  }
+
+  .dots button[aria-current='true'] span {
+    width: 20px;
+    background: var(--blue);
+  }
+
+  .notes {
+    margin-top: 40px;
+  }
+
+  /* 모바일 캡처: 유의사항 줄 간격 약 24px */
+  .notes ul {
+    margin: 16px 0 12px;
+  }
+
+  .notes li {
+    line-height: 1.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .departments button,
+  .dots span {
+    transition: none;
+  }
+}

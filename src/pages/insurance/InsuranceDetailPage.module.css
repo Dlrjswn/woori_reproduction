@@ -1,0 +1,330 @@
+/* DS page-insurance 핵심 치수
+   본문 최대 1232px, 위·아래 32px / 64px(모바일 24px / 64px). 제목 32px/1.35(모바일 28px), 그림 112px(700px 이하 숨김),
+   제목과 그림 사이 32px. 탭 높이 56px·간격 32px·선 3px(700px 이하 같은 너비 16px·위 32px). 특징 그림 최대 400px. */
+.page {
+  width: var(--brand-container);
+  margin: 0 auto;
+  padding: 32px 0 64px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  color: var(--text-body);
+  font-size: var(--fs-caption);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--text-strong);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  align-items: center;
+  gap: 32px;
+  margin: 20px 0 28px;
+}
+
+.head h1 {
+  font-size: var(--fs-heading);
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: var(--ls-heading);
+  text-wrap: balance;
+}
+
+.description {
+  margin-top: 12px;
+  color: var(--text-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.art {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+}
+
+.sale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 12px;
+  color: var(--text-body);
+  font-size: var(--fs-caption);
+}
+
+.sale strong {
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--status-caution-bg);
+  color: var(--status-caution);
+  font-weight: 700;
+}
+
+.tags {
+  margin-top: 24px;
+}
+
+.resources {
+  margin-top: 20px;
+}
+
+.basis {
+  color: var(--text-body);
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.docs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.consult {
+  padding-inline: 18px;
+}
+
+.premium {
+  margin-top: 32px;
+}
+
+.tabs {
+  margin-top: 48px;
+}
+
+/* 탭 패널 본문 */
+.section {
+  padding-top: 40px;
+}
+
+.section + .section {
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.section h3 {
+  margin-bottom: 0;
+  font-size: var(--fs-title);
+  font-weight: 700;
+  line-height: var(--lh-title);
+}
+
+/* 탭 본문의 질문은 모바일에서도 18px (실제 화면) */
+.question {
+  margin: 18px 0 16px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: var(--lh-fold-title);
+}
+
+.paragraph {
+  color: var(--text-body-strong);
+  font-size: var(--fs-body);
+  line-height: var(--lh-answer);
+}
+
+.source {
+  margin-top: 24px;
+  color: var(--text-body);
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+}
+
+.tableWrap {
+  margin-top: 24px;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  border-top: 2px solid var(--text-brand);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  text-align: left;
+}
+
+.table th {
+  padding: 17px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  font-size: var(--fs-label);
+  font-weight: 600;
+}
+
+.table td {
+  padding: 17px 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-body-strong);
+  vertical-align: top;
+}
+
+.checks {
+  margin-top: 96px;
+}
+
+.faq {
+  margin-top: 48px;
+}
+
+.faq h2,
+.related h2 {
+  margin-bottom: 8px;
+  font-size: var(--fs-title);
+  font-weight: 700;
+  line-height: var(--lh-title);
+}
+
+.related {
+  margin-top: 32px;
+}
+
+.related li {
+  border-bottom: 1px solid var(--line);
+}
+
+.related a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-body-strong);
+  font-size: var(--fs-body);
+  text-decoration: none;
+}
+
+.related a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.notes {
+  margin-top: 24px;
+  color: var(--text-body);
+  font-size: var(--fs-caption);
+  line-height: 1.6;
+}
+
+.notes ul {
+  margin-bottom: 12px;
+}
+
+.notes li {
+  position: relative;
+  padding-left: 12px;
+  line-height: 1.9;
+}
+
+.notes li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+}
+
+.notFound {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  margin-top: 40px;
+  padding: 40px;
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.notFound h1 {
+  font-size: var(--fs-heading);
+  font-weight: 800;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+}
+
+.notFound p {
+  color: var(--text-body);
+}
+
+@media (max-width: 700px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 16px 0 20px;
+  }
+
+  .art {
+    display: none;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .docs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .docs a {
+    width: 100%;
+    padding-inline: 8px;
+  }
+
+  .consult {
+    width: 100%;
+  }
+
+  .tabs {
+    margin-top: 32px;
+  }
+
+  /* 좁은 화면: 칸 글자를 줄바꿈하지 않고 표 영역만 가로로 넘긴다 (모바일 캡처) */
+  .table th,
+  .table td {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 24px 0 64px;
+  }
+
+  .head h1 {
+    font-size: 28px;
+  }
+
+  /* 모바일 캡처: 탭 본문 15px / 1.8 */
+  .paragraph {
+    font-size: var(--fs-label);
+  }
+
+  /* 모바일 캡처의 설명 줄 간격(약 23px) */
+  .description {
+    font-size: var(--fs-label);
+    line-height: 1.55;
+  }
+
+  .notFound {
+    padding: 24px;
+  }
+}

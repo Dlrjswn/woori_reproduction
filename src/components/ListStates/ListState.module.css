@@ -1,0 +1,23 @@
+/* DS c-ListStates 예시: 안쪽 56px 20px, 가운데 정렬, surface 바탕·text-body, 모서리 12px. 오류는 #b42318 / #fdecec */
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 20px;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-align: center;
+}
+
+.state[data-state='error'] {
+  background: var(--status-error-bg);
+  color: var(--status-error);
+}
+
+.action {
+  margin-top: 16px;
+}

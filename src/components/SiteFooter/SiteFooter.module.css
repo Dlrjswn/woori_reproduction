@@ -1,0 +1,333 @@
+/* DS c-SiteFooter: 바탕 #333a46, 기본 글자 #c5cad3, 주소줄 #a7b0bc, 칸 구분선 #ffffff1a, 글자 14px.
+   PC 상단 메뉴 높이 48px, 본문 위·아래 24px·28px. 모바일 상단 2열·44px, 본문 20px·24px. */
+
+.footer {
+  background: #333a46;
+  color: #c5cad3;
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+}
+
+.footer a,
+.footer button {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 어두운 푸터의 포커스는 흰 테두리 */
+.footer :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: var(--brand-container);
+  margin-inline: auto;
+}
+
+.wrap[hidden] {
+  display: none;
+}
+
+/* 펼친 목록: 칸 줄 아래 한 줄 전체. 칸 격자의 왼쪽 선은 덮는다 */
+.panelRow {
+  grid-column: 1 / -1;
+  order: 1;
+  margin-left: -1px;
+  padding-left: 1px;
+  border-top: 1px solid #ffffff1a;
+  background: #333a46;
+}
+
+.bar {
+  border-bottom: 1px solid #ffffff1a;
+}
+
+/* 위쪽 펼침 줄: PC 4칸(5칸 격자), 900px 이하 3칸, 600px 이하 2칸 */
+.cells {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-left: 1px solid #ffffff1a;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-right: 1px solid #ffffff1a;
+  background: none;
+  color: #e4e7eb;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-hover) ease;
+}
+
+.cell:hover {
+  background: #ffffff0d;
+}
+
+.cell svg {
+  flex: none;
+  color: #a7b0bc;
+  transition: transform var(--dur-art) var(--ease-standard);
+}
+
+.cell[aria-expanded='true'] {
+  background: #ffffff0d;
+  color: #fff;
+}
+
+.cell[aria-expanded='true'] svg {
+  transform: rotate(45deg);
+}
+
+.panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  padding: 20px 0 24px;
+}
+
+.panel a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  color: #c5cad3;
+}
+
+.panel a:hover {
+  color: #fff;
+}
+
+.body {
+  padding: 24px 0 28px;
+}
+
+/* 연락처: 콜센터 20px, 번호 흰색 굵게, 운영 시간 #a7b0bc */
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 0;
+  margin: 0;
+  color: #e4e7eb;
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+
+.contacts > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  border-left: 1px solid #ffffff26;
+}
+
+.contacts > span:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.contacts a,
+.contacts small {
+  white-space: nowrap;
+}
+
+.contacts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.contactMain,
+.contactMain a {
+  font-size: 20px;
+}
+
+.contacts small {
+  color: #a7b0bc;
+  font-size: var(--fs-caption);
+  font-weight: 500;
+}
+
+/* 정책 링크는 왼쪽, 그룹 로고·이동 링크는 오른쪽 같은 행. 위 여백 8px, 행 간격 8px, 열 간격 24px */
+.mid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 8px;
+}
+
+.policyLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+.policyLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #c5cad3;
+  font-size: var(--fs-body);
+}
+
+.policyLinks a:hover {
+  color: #fff;
+}
+
+.policyLinks .privacy {
+  color: #fff;
+  font-weight: 700;
+}
+
+.group {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.group img {
+  display: block;
+  width: 112px;
+  height: auto;
+}
+
+.group a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  background: #ffffff12;
+  color: #e4e7eb;
+  font-size: var(--fs-body);
+  white-space: nowrap;
+}
+
+.group a:hover {
+  background: #ffffff1f;
+  color: #fff;
+}
+
+/* 주소·사업자번호·저작권은 한 묶음, 넘치면 줄바꿈 */
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 4px 0 0;
+  color: #a7b0bc;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .cells {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* 둘째 줄 칸 (펼친 목록이 사이에 끼어도 칸 순서로 센다) */
+  .cell[data-i='3'] {
+    border-top: 1px solid #ffffff1a;
+  }
+}
+
+@media (max-width: 600px) {
+  .cells {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cell {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: var(--fs-caption);
+  }
+
+  .cell[data-i='2'],
+  .cell[data-i='3'] {
+    border-top: 1px solid #ffffff1a;
+  }
+
+  .body {
+    padding: 20px 0 24px;
+  }
+
+  .contacts {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .contacts > span {
+    max-width: 100%;
+    flex-wrap: wrap;
+    padding: 0;
+    border-left: 0;
+  }
+
+  .contactMain,
+  .contactMain a {
+    font-size: 17px;
+  }
+
+  /* 연락처 줄 간격 32px: 실제 모바일 홈 캡처 기준 (정책 링크와 같은 높이, docs/gaps.md) */
+  .contacts a {
+    min-height: 32px;
+  }
+
+  .mid {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .policyLinks {
+    gap: 0 16px;
+  }
+
+  .policyLinks a {
+    min-height: 32px;
+    font-size: var(--fs-caption);
+  }
+
+  .group {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+
+  .group img {
+    width: 96px;
+  }
+
+  .group a {
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: var(--fs-caption);
+  }
+
+  .legal {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell,
+  .cell svg {
+    transition: none;
+  }
+}

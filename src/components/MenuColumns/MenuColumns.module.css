@@ -1,0 +1,233 @@
+/* DS c-BrandHeader "MenuColumns.vue" 수치 */
+
+.inner {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)) minmax(220px, 260px);
+  align-items: start;
+  width: var(--brand-container);
+  margin: auto;
+  padding: 32px 0 40px;
+}
+
+/* 열 사이: 왼쪽 1px #f0f2f4 선과 좌우 32px */
+.col {
+  padding: 0 32px;
+  border-left: 1px solid #f0f2f4;
+}
+
+.col:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+/* 열 제목: 18px 굵게·높이 40px·아래 8px */
+.title {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  margin: 0 0 8px;
+  color: var(--text-strong);
+  font-size: var(--fs-body-lg);
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+a.title:hover {
+  color: var(--blue);
+}
+
+.title[data-stacked] {
+  margin-top: 20px;
+}
+
+/* 링크: 16px 500·높이 36px */
+.link {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--text-body);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color var(--dur-hover) var(--ease-standard);
+}
+
+.link:hover {
+  color: var(--blue);
+}
+
+/* ▸ 묶음: 처음에 접힘, 누르면 아래 화살표가 180° 돌며 펼침(200ms) */
+.group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-body);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+
+.group:hover {
+  color: var(--blue);
+}
+
+.group[aria-expanded='true'] {
+  color: var(--text-strong);
+  font-weight: 700;
+}
+
+.chevron {
+  flex: none;
+  transition: transform var(--dur-art) var(--ease-standard);
+}
+
+.group[aria-expanded='true'] .chevron {
+  transform: rotate(180deg);
+}
+
+/* 펼친 하위 링크: 왼쪽 2px #e6f0f7 선 안쪽 12px, 글자 14px */
+.sub {
+  margin: 0 0 6px;
+  padding: 4px 0 4px 12px;
+  border-left: 2px solid var(--blue-pale);
+}
+
+.sub[hidden] {
+  display: none;
+}
+
+.sub .link {
+  padding-left: 10px;
+  font-size: var(--fs-caption);
+}
+
+/* 바로가기 카드: 안쪽 24px·모서리 20px·바탕 #f5f7fa(hover #edf1f5), 제목 18px 굵게, 설명 14px, 파랑 → 22px */
+.shortcutCol {
+  display: flex;
+  flex-direction: column;
+  margin-left: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 24px;
+  border-radius: var(--radius-card);
+  background: #f5f7fa;
+  color: var(--text-strong);
+  text-decoration: none;
+  transition: background-color var(--dur-hover) var(--ease-standard);
+}
+
+.card:hover {
+  background: #edf1f5;
+}
+
+/* 줄간격 1.2: 실제 펼친 상품 메뉴 캡처의 카드 높이(약 155px)에 맞춤 (docs/gaps.md) */
+.card b {
+  font-size: var(--fs-body-lg);
+  line-height: 1.2;
+}
+
+.card span {
+  color: var(--text-body);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.card .cardArrow {
+  color: var(--blue);
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+/* 상품 패널만: 카드 아래 "내게 맞는 보험 찾기 →" (높이 44px, 파랑 굵은 글자, 좌우 24px) */
+.extraLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 24px;
+  color: var(--blue);
+  font-size: var(--fs-body);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.extraLink:hover {
+  color: var(--blue-strong);
+}
+
+/* ── PC 전체메뉴 분류 안: 4열, 간격 36px 24px, 카드 없음 ── */
+.inner[data-variant='overview'] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px 24px;
+  width: auto;
+  padding: 24px 0 0;
+}
+
+.inner[data-variant='overview'] .col {
+  padding: 0;
+  border: 0;
+}
+
+.inner[data-variant='overview'] .group {
+  width: auto;
+  justify-content: flex-start;
+  gap: 4px;
+}
+
+/* ── 1023px 이하 ☰ 전체메뉴: 2열(간격 16px, 위·아래 16px·24px), 카드와 추가 링크는 아래 한 줄 전체, 360px 이하 1열 ── */
+.inner[data-variant='sheet'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+  width: auto;
+  padding: 16px 0 24px;
+}
+
+.inner[data-variant='sheet'] .col {
+  padding: 0;
+  border-left: 0;
+}
+
+.inner[data-variant='sheet'] .title {
+  font-size: var(--fs-body);
+}
+
+.inner[data-variant='sheet'] .link,
+.inner[data-variant='sheet'] .group {
+  min-height: 44px;
+  font-size: var(--fs-caption);
+}
+
+.inner[data-variant='sheet'] .shortcutCol {
+  grid-column: 1 / -1;
+  margin: 16px 0 0;
+}
+
+@media (max-width: 360px) {
+  .inner[data-variant='sheet'] {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron,
+  .link,
+  .card {
+    transition: none;
+  }
+}

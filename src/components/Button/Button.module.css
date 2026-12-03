@@ -1,0 +1,64 @@
+/* DS c-Button: 높이 control-height(48px) 이상, 모서리 radius-button, 기본은 page 바탕 + line 테두리 + text-strong 14px.
+   hover 때 surface-blue. primary는 blue 바탕 + on-blue 굵은 글자이며, 보험 상세의 주요 행동은 hover 때도 파랑을 유지한다. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--control-height);
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-button);
+  background: var(--page);
+  color: var(--text-strong);
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-hover) var(--ease-standard);
+}
+
+.button:hover {
+  background: var(--surface-blue);
+}
+
+.primary {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--on-blue);
+  font-weight: 700;
+}
+
+.primary:hover {
+  background: var(--blue);
+}
+
+/* 보험료 계산 중: opacity .65·대기 커서, 중복 실행을 막는다 */
+.button[aria-busy='true'] {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* 페이지 이동만 하는 글 링크 wl-link: 파랑 굵은 14px, 터치 높이 44px */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--blue);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--blue-strong);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

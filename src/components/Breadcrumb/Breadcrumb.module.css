@@ -1,0 +1,59 @@
+/* DS c-Breadcrumb: 14px, 줄간격 1.6, 항목 사이 10px, 링크 누름 높이 44px, 긴 경로는 줄바꿈.
+   현재 페이지는 aria-current="page"와 진한 700. 본문과 아래 여백 PC 24px·모바일 20px. */
+.crumb {
+  margin-bottom: 24px;
+}
+
+.crumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.crumb li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-body);
+  font-size: var(--fs-caption);
+  line-height: 1.6;
+}
+
+.crumb li > span:not([aria-current]) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.crumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.crumb a:hover {
+  color: var(--text-strong);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.crumb [aria-current] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-strong);
+  font-weight: 700;
+}
+
+.crumb :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .crumb {
+    margin-bottom: 20px;
+  }
+}

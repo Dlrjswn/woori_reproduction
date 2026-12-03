@@ -1,0 +1,25 @@
+/* DS c-HashTags: 알약(radius-pill), blue-pale 바탕에 blue-strong 14px 500. small은 13px */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tags li {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--blue-pale);
+  color: var(--blue-strong);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.small {
+  gap: 6px;
+}
+
+.small li {
+  padding: 3px 10px;
+  font-size: var(--fs-note);
+}

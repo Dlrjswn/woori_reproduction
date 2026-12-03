@@ -1,0 +1,233 @@
+/* 내 보험료 알아보기: 흰 바탕·line 1px·radius-card, 안쪽 32px (실제 화면) */
+.box {
+  padding: 24px 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--page);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.head h2 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: var(--ls-heading);
+}
+
+.head p {
+  margin-top: 6px;
+  color: var(--text-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.toggle {
+  flex: none;
+  justify-content: space-between;
+  gap: 32px;
+  min-width: 180px;
+  min-height: 52px;
+  padding: 0 20px;
+  font-size: var(--fs-body);
+}
+
+.toggleIcon {
+  transition: transform var(--dur-fold);
+}
+
+.toggle[aria-expanded='true'] .toggleIcon {
+  transform: rotate(45deg);
+}
+
+.panel {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.form {
+  display: grid;
+  gap: 24px;
+  max-width: 640px;
+}
+
+.field label,
+.choice legend {
+  display: block;
+  margin: 0 0 10px;
+  padding: 0;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+}
+
+.field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--page);
+  color: var(--text-strong);
+}
+
+.field input:focus {
+  border-color: var(--blue);
+}
+
+.field p,
+.choice p {
+  margin-top: 8px;
+  color: var(--text-body);
+  font-size: var(--fs-note);
+  line-height: 1.5;
+}
+
+.choice {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* 선택 막대 */
+.options {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: #f5f7fa;
+}
+
+.options::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px - 4px * (var(--n) - 1)) / var(--n));
+  border: 1px solid var(--blue);
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 2px 8px #123f6d14;
+  opacity: 0;
+  transform: translateX(calc(var(--i) * (100% + 4px)));
+  transition:
+    transform var(--dur-indicator) cubic-bezier(0.3, 1.25, 0.5, 1),
+    opacity var(--dur-hover);
+}
+
+.options[data-chosen]::before {
+  opacity: 1;
+}
+
+.options label {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: var(--fs-body);
+  cursor: pointer;
+  transition: color var(--dur-hover);
+}
+
+.options label[data-selected] {
+  color: var(--blue-strong);
+  font-weight: 600;
+}
+
+.options input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--blue);
+}
+
+.submit {
+  border-radius: 10px;
+}
+
+.submit:hover {
+  background: var(--blue-strong);
+}
+
+.submit[aria-busy='true']:hover {
+  background: var(--blue);
+}
+
+/* 검증 오류·실패: #b42318 문구 (빨간 테두리는 추가하지 않는다) */
+.form .error {
+  color: var(--status-error);
+  font-size: var(--fs-note);
+}
+
+.status:empty {
+  display: none;
+}
+
+.result {
+  padding: 20px 24px;
+  border-radius: var(--radius-control);
+  background: var(--surface-blue);
+}
+
+.resultLabel {
+  color: var(--text-body);
+  font-size: var(--fs-caption);
+}
+
+.amount {
+  margin-top: 4px;
+  color: var(--text-strong);
+  font-size: var(--fs-title);
+  font-weight: 700;
+  line-height: var(--lh-title);
+}
+
+.basis {
+  margin-top: 4px;
+  color: var(--text-body);
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+}
+
+@media (max-width: 700px) {
+  .box {
+    padding: 24px;
+  }
+
+  .head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .toggle {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggleIcon,
+  .options::before,
+  .options label {
+    transition: none;
+  }
+}

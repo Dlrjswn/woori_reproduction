@@ -1,0 +1,65 @@
+.note {
+  padding: 20px 24px;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text-body);
+  font-size: var(--fs-caption);
+  line-height: 1.7;
+}
+
+.checks {
+  padding: 32px;
+  border-radius: var(--radius-panel);
+  background: var(--surface-blue);
+}
+
+.checks h2 {
+  margin: 0 0 16px;
+  font-size: var(--fs-title);
+  font-weight: 700;
+  line-height: var(--lh-title);
+}
+
+.checks ul {
+  display: grid;
+  gap: 4px;
+}
+
+.row {
+  display: grid;
+  /* 실제 화면 캡처의 이름 칸 200px (DS 글은 160px, docs/gaps.md) */
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 4px 24px;
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--text-body-strong);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  text-decoration: none;
+}
+
+.row strong {
+  color: var(--text-strong);
+  font-weight: 700;
+}
+
+/* 누르면 원문으로 가는 항목은 이름을 파랑으로 (실제 화면) */
+a.row strong {
+  color: var(--blue);
+}
+
+a.row:hover span {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .checks {
+    padding: 20px;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

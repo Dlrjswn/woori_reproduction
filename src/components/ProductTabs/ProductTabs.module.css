@@ -1,0 +1,51 @@
+/* DS c-ProductTabs: 최소 높이 56px, 글자 fold-title과 같은 18px 굵게, 간격 brand-space-lg(32px),
+   고른 탭 blue 글자·blue 3px 밑줄, 탭 줄 아래 line 1px. 보험 상세 700px 이하: 같은 너비·16px */
+.tabs {
+  display: flex;
+  gap: 32px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs button {
+  min-height: 56px;
+  margin-bottom: -1px;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--text-body);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.tabs button[aria-selected='true'] {
+  border-bottom-color: var(--blue);
+  color: var(--blue);
+}
+
+/* 탭이 하나뿐일 때의 제목 */
+.single {
+  padding: 12px 0 15px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-strong);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.panel:focus-visible {
+  outline-offset: 6px;
+}
+
+@media (max-width: 700px) {
+  .tabs {
+    gap: 0;
+  }
+
+  .tabs button {
+    flex: 1;
+    font-size: var(--fs-body);
+  }
+}

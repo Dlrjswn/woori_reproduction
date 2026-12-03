@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리라이프 사이트맵 & 정보 구조</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; margin: 0; padding: 20px; background: #f9f9f9; color: #333; line-height: 1.6; }
+h1 { color: #003d82; margin-bottom: 10px; border-bottom: 3px solid #003d82; padding-bottom: 10px; }
+h2 { color: #003d82; margin-top: 30px; margin-bottom: 15px; }
+h3 { color: #555; margin-top: 20px; margin-bottom: 10px; }
+.toc { background: #f0f5ff; padding: 15px; border-radius: 8px; margin: 20px 0; }
+.toc ul { margin: 10px 0; padding-left: 20px; }
+.toc a { color: #003d82; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.section { background: white; padding: 20px; margin: 20px 0; border-radius: 8px; border-left: 4px solid #003d82; }
+.stat-box { display: inline-block; background: #e8f1ff; padding: 15px 20px; border-radius: 6px; margin: 10px 10px 10px 0; min-width: 150px; }
+.stat-label { font-size: 12px; color: #666; text-transform: uppercase; }
+.stat-value { font-size: 28px; font-weight: bold; color: #003d82; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+th { background: #f0f5ff; font-weight: 600; color: #003d82; }
+tr:hover { background: #f9f9f9; }
+.menu-tree { background: #fafafa; padding: 15px; border-radius: 6px; font-family: "Monaco", "Courier New", monospace; font-size: 13px; overflow-x: auto; }
+.level1 { margin-left: 0; font-weight: 600; color: #003d82; margin-top: 10px; }
+.level2 { margin-left: 20px; color: #555; }
+.level3 { margin-left: 40px; color: #888; }
+.level-detail { font-size: 11px; color: #999; margin-left: 5px; }
+code { background: #f5f5f5; padding: 2px 6px; border-radius: 3px; font-family: monospace; }
+.note { background: #fff3cd; padding: 12px; border-left: 4px solid #ffc107; border-radius: 4px; margin: 15px 0; }
+.highlight { background: #fff59d; padding: 2px 4px; }
+a { color: #003d82; }
+.tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:4px;font-size:11px;font-family:sans-serif}.tag-login{background:#fdecec;color:#b42318}.tag-static{background:#e8f1ff;color:#003d82}.tag-move{background:#fff3e0;color:#9a5000}
+</style>
+</head>
+<body>
+<h1>우리라이프 정보 구조(IA)</h1>
+<p>메뉴, 화면 주소, 정적 페이지, 로그인 필요 여부, 기존 주소 연결을 정리한 문서입니다. 메뉴는 실제 헤더 메뉴 데이터(<code>frontend/src/headerMenus.js</code>, 원본 <code>legacyData</code>·<code>companyNavigation.js</code>)에서 그대로 옮겼습니다. 기준 커밋 <code>7a027d1</code>.</p>
+<div class="toc"><strong>목차</strong><ul><li><a href="#stats">사이트 통계</a></li><li><a href="#header">머리줄 구성</a></li><li><a href="#menus">메뉴 구조</a></li><li><a href="#screens">메뉴 밖 주요 화면</a></li><li><a href="#static">정적 페이지</a></li><li><a href="#login">로그인 필요 화면</a></li><li><a href="#footer">푸터</a></li><li><a href="#redirects">기존 주소 연결</a></li><li><a href="#routing">주소 방식</a></li></ul></div>
+<div id="stats" class="section"><h2>사이트 통계</h2>
+<div class="stat-box"><div class="stat-label">정적 HTML 페이지</div><div class="stat-value">249</div></div>
+<div class="stat-box"><div class="stat-label">메뉴 링크</div><div class="stat-value">77</div></div>
+<div class="stat-box"><div class="stat-label">상품 페이지</div><div class="stat-value">48</div></div>
+<div class="stat-box"><div class="stat-label">질문 페이지</div><div class="stat-value">186</div></div>
+<div class="stat-box"><div class="stat-label">소비자보호 페이지</div><div class="stat-value">13</div></div>
+<div class="stat-box"><div class="stat-label">기존 주소 연결</div><div class="stat-value">584</div></div>
+<div class="stat-box"><div class="stat-label">옮길 곳 미정</div><div class="stat-value">305</div></div>
+<table><thead><tr><th>항목</th><th>개수</th><th>근거</th></tr></thead><tbody>
+<tr><td>정적 HTML 페이지</td><td>249</td><td>상품 48 + 질문 모음 1 + 질문 186 + 소비자보호 모음 1 + 소비자보호 13 (<code>npm run verify:static</code>)</td></tr>
+<tr><td>사이트맵 주소</td><td>250</td><td>정적 페이지 249 + 홈</td></tr>
+<tr><td>메뉴 링크</td><td>77</td><td>머리줄 메뉴 5개(My·상품·고객지원·소비자보호·회사소개)의 링크 수. 열 제목·바로가기 카드 제외</td></tr>
+<tr><td>고객지원 FAQ</td><td>156</td><td><code>runtime/collections/faq.json</code>. 기준 시점 목록 화면(<code>#/cscntr/csFaqLst</code>)에는 “155개의 질문”으로 보입니다.</td></tr>
+<tr><td>필요서류</td><td>22</td><td><code>runtime/collections/documents.json</code></td></tr>
+<tr><td>추천 FAQ</td><td>10</td><td><code>faqTop.json</code></td></tr>
+<tr><td>통합 안내 FAQ</td><td>7</td><td><code>MergerStory.vue</code></td></tr>
+<tr><td>원문 기반 FAQ</td><td>3</td><td><code>faqRules.js</code>의 <code>sourceFaqs</code> (청약철회, 위법계약해지, 보험금청구기한)</td></tr>
+<tr><td>화면 데이터 파일</td><td>78 / 18</td><td>해시 화면용 라우트 파일(<code>runtime/routes/</code>)과 컬렉션(<code>runtime/collections/</code>). 정적 HTML 페이지 수와 다릅니다.</td></tr>
+</tbody></table></div>
+<div id="header" class="section"><h2>머리줄 구성</h2>
+<table><thead><tr><th>주 메뉴</th><th>누르면</th><th>펼친 패널의 열</th><th>링크</th><th>바로가기 카드(제목·설명·주소)</th></tr></thead><tbody>
+<tr><td><strong>My</strong></td><td><code>#/Lgn?next=/MyTyli</code></td><td>My, 보험, 대출</td><td>7</td><td><strong>My 홈</strong><br>가입한 보험, 청구와 납입 현황을 한곳에서 확인하세요<br><code>#/Lgn?next=/MyTyli</code></td></tr>
+<tr><td><strong>상품</strong></td><td><code>#/Good/Products</code></td><td>보험상품, 대출상품, 퇴직연금</td><td>22</td><td><strong>상품 전체 보기</strong><br>보험, 대출, 퇴직연금을 한곳에서 살펴보세요<br><code>#/Good/Products</code></td></tr>
+<tr><td><strong>고객지원</strong></td><td><code>#/cscntr</code></td><td>고객지원, 온라인창구, 공지/이벤트</td><td>8</td><td><strong>자주 묻는 질문</strong><br>궁금한 내용을 검색하거나 질문을 골라 보세요<br><code>#/cscntr/csFaqLst</code></td></tr>
+<tr><td><strong>소비자보호</strong></td><td><code>#/fcl</code></td><td>소비자보호, 소비자보호체계, 소비자보호공시, 소비자보호정보</td><td>15</td><td><strong>민원처리 안내</strong><br>접수부터 처리 결과까지 절차를 확인하세요<br><code>#/cscntr/csCvapDlng</code></td></tr>
+<tr><td><strong>회사소개</strong></td><td><code>#/Company/CoMn</code></td><td>회사정보, 윤리경영, 인재채용</td><td>25</td><td><strong>회사소개 홈</strong><br>우리라이프의 비전과 경영 정보를 살펴보세요<br><code>#/Company/CoMn</code></td></tr>
+</tbody></table>
+<p>주 메뉴 4개(My·상품·고객지원·소비자보호)는 머리줄 가운데에 두고, 오른쪽에 보조 링크 <strong>회사소개</strong>(<code>#/Company/CoMn</code>)·<strong>공시실</strong>(<code>#/Company/Disclosure</code>), <strong>로그인</strong>, <strong>AI 상담원</strong>, <strong>☰ 전체메뉴</strong>를 둡니다. 전체메뉴는 같은 열 데이터를 씁니다. 1023px 이하에서는 가로 메뉴와 보조 링크를 감추고 ☰ 전체메뉴로 들어갑니다. My를 누르면 로그인 전에는 로그인 화면(<code>#/Lgn?next=/MyTyli</code>)으로 갑니다. 회사소개는 펼침 패널이 없는 보조 링크이며, 회사소개 메뉴는 ☰ 전체메뉴에 나옵니다. 열 수·바로가기·펼침 동작의 모양은 디자인 시스템 “헤더와 전체메뉴”를 따릅니다.</p></div>
+<div id="menus" class="section"><h2>메뉴 구조</h2>
+<p>• 링크, ▸ 하위 묶음, · 묶음 안 링크입니다. <span class="tag tag-login">로그인</span> 데모 로그인이 필요한 화면, <span class="tag tag-static">정적</span> 같은 내용을 정적 HTML로도 제공하는 화면, <span class="tag tag-move">공시실 탭으로 연결</span> 원래 메뉴 주소 대신 공시실 탭으로 보내는 링크입니다. ▸ 묶음은 처음에 접혀 있고 누르면 · 링크가 펼쳐집니다(링크가 아니라 펼침 버튼). 보험상품 분류는 상품 목록의 분류 선택(<code>category</code>)으로 연결되며, 메뉴 이름 “온라인보험”은 상품 목록에서 “온라인” 분류(<code>category=인터넷보험</code>)입니다.</p>
+<h3>My <span class="level-detail">링크 7개</span></h3>
+<div class="menu-tree">
+<div class="level1">주 메뉴 → My (<code>#/Lgn?next=/MyTyli</code>)</div>
+<div class="level2">My</div>
+<div class="level3">• My 홈 (<code>#/MyTyli</code>)<span class="tag tag-login">로그인</span></div>
+<div class="level2">보험</div>
+<div class="level3">• 내 계약 조회 (<code>#/indvins/myCtrLst</code>)<span class="tag tag-login">로그인</span></div>
+<div class="level3">• 보험료 납입 (<code>#/indvins/premDpsCtr</code>)<span class="tag tag-login">로그인</span></div>
+<div class="level3">▸ 보험금 청구</div>
+<div class="level3" style="margin-left:60px">· 보험금 청구 (<code>#/indvins/acctClapdClmNtc</code>)<span class="tag tag-login">로그인</span></div>
+<div class="level3" style="margin-left:60px">· 청구 진행 조회 (<code>#/indvins/acctClapdClmPcndSlc</code>)<span class="tag tag-login">로그인</span></div>
+<div class="level3">▸ 보험금 출금/조회</div>
+<div class="level3" style="margin-left:60px">· 미수령 보험금 (<code>#/indvins/srdrRfDfmtCtrSlc</code>)<span class="tag tag-login">로그인</span></div>
+<div class="level2">대출</div>
+<div class="level3">▸ 계약대출</div>
+<div class="level3" style="margin-left:60px">· 계약대출 신청 (<code>#/inscntr/insCtLonCtrGen</code>)<span class="tag tag-login">로그인</span></div>
+<div class="level2">바로가기 카드: My 홈 (<code>#/Lgn?next=/MyTyli</code>)</div>
+</div>
+<h3>상품 <span class="level-detail">링크 22개</span></h3>
+<div class="menu-tree">
+<div class="level1">주 메뉴 → 상품 (<code>#/Good/Products</code>)</div>
+<div class="level2">보험상품 (<code>#/Good/Products</code>)</div>
+<div class="level3">• 건강/상해보험 (<code>#/Good/Products?category=건강/상해</code>)</div>
+<div class="level3">• 종신보험/정기보험 (<code>#/Good/Products?category=종신/정기</code>)</div>
+<div class="level3">• 연금보험/저축보험 (<code>#/Good/Products?category=연금/저축</code>)</div>
+<div class="level3">• 어린이보험 (<code>#/Good/Products?category=어린이</code>)</div>
+<div class="level3">• 온라인보험 (<code>#/Good/Products?category=인터넷보험</code>)</div>
+<div class="level2">대출상품 (<code>#/Good/Products?department=loan</code>)</div>
+<div class="level3">• 보험계약대출 (<code>#/Good/PrdInsLon</code>)</div>
+<div class="level3">• 수호천사아파트론 (<code>#/Good/PrdLonAptNtc</code>)</div>
+<div class="level3">• 일반전세보증금대출 (<code>#/Good/PrdLonLhGuAmtNtc</code>)</div>
+<div class="level3">• 임대아파트전세보증금대출 (<code>#/Good/PrdLonApt</code>)</div>
+<div class="level3">▸ 대출가이드</div>
+<div class="level3" style="margin-left:60px">· 대출청약철회권 (<code>#/Good/LonCtrWdrwRghtNtc</code>)</div>
+<div class="level3" style="margin-left:60px">· 금리인하요구권 (<code>#/Good/IntrDownRqreRghtNtcIndv</code>)</div>
+<div class="level3" style="margin-left:60px">· 채무조정요청권 (<code>#/Good/DetRmdtReqRght</code>)</div>
+<div class="level2">퇴직연금 (<code>#/Good/Products?department=pension</code>)</div>
+<div class="level3">▸ 제도안내</div>
+<div class="level3" style="margin-left:60px">· 확정급여형(DB) (<code>#/Good/Pension/RtAntyOvrlNtc</code>)</div>
+<div class="level3" style="margin-left:60px">· 확정기여형(DC) (<code>#/Good/Pension/PrdRtAntyDC</code>)</div>
+<div class="level3" style="margin-left:60px">· 개인형퇴직연금(IRP) (<code>#/Good/Pension/PrdRtAntyIRP</code>)</div>
+<div class="level3">▸ 운용상품</div>
+<div class="level3" style="margin-left:60px">· 원리금보장형 (<code>#/Company/Disclosure?tab=pension-rate</code>)<span class="tag tag-move">공시실 탭으로 연결</span></div>
+<div class="level3" style="margin-left:60px">· 실적배당형 (<code>#/Company/Disclosure?tab=pension-fund</code>)<span class="tag tag-move">공시실 탭으로 연결</span></div>
+<div class="level3" style="margin-left:60px">· 디폴트옵션 (<code>#/Good/Pension/RtAntyDfltOptnNtc</code>)</div>
+<div class="level3">▸ 연금솔루션</div>
+<div class="level3" style="margin-left:60px">· 투자가이드 (<code>#/Good/Pension/IvstNtc</code>)</div>
+<div class="level3" style="margin-left:60px">· 투자성향별 포트폴리오 (<code>#/Good/Pension/IvstBasOptn</code>)</div>
+<div class="level3">• 가입자교육 (<code>#/Good/Pension/RtAntyClmbEdun</code>)</div>
+<div class="level3">• 공지사항 (<code>#/Company/Disclosure?tab=pension-notice</code>)<span class="tag tag-move">공시실 탭으로 연결</span></div>
+<div class="level2">바로가기 카드: 상품 전체 보기 (<code>#/Good/Products</code>)</div>
+<div class="level2">바로가기 아래 링크: 내게 맞는 보험 찾기 (<code>#/Good/Finder</code>)</div>
+</div>
+<h3>고객지원 <span class="level-detail">링크 8개</span></h3>
+<div class="menu-tree">
+<div class="level1">주 메뉴 → 고객지원 (<code>#/cscntr</code>)</div>
+<div class="level2">고객지원 (<code>#/cscntr</code>)</div>
+<div class="level3">• 콜센터 (<code>#/cscntr/csGdNtc</code>)</div>
+<div class="level3">• 자주하는질문 (<code>#/cscntr/csFaqLst</code>)</div>
+<div class="level3">• 구비서류안내 (<code>#/cscntr/csDocLst</code>)</div>
+<div class="level3">• 위치안내 (<code>#/cscntr/csBrOfcInq</code>)</div>
+<div class="level2">온라인창구</div>
+<div class="level3">• 이용안내 (<code>#/cscntr/csCallCetr</code>)</div>
+<div class="level3">• 보안프로그램 (<code>#/cscntr/csAttMtt</code>)</div>
+<div class="level2">공지/이벤트</div>
+<div class="level3">• 공지사항 (<code>#/cscntr/csCmKn</code>)</div>
+<div class="level3">• 이벤트 (<code>#/cscntr/csCmKnEvt</code>)</div>
+<div class="level2">바로가기 카드: 자주 묻는 질문 (<code>#/cscntr/csFaqLst</code>)</div>
+</div>
+<h3>소비자보호 <span class="level-detail">링크 15개</span></h3>
+<div class="menu-tree">
+<div class="level1">주 메뉴 → 소비자보호 (<code>#/fcl</code>)</div>
+<div class="level2">소비자보호 (<code>#/fcl</code>)</div>
+<div class="level3">• 보호헌장/조직 (<code>#/fcl/csFncCsmrSfgd</code>)<span class="tag tag-static">정적 /consumer/csfnccsmrsfgd</span></div>
+<div class="level3">• 내부통제규정 (<code>#/fcl/csFncCsmrSfgdStd</code>)<span class="tag tag-static">정적 /consumer/csfnccsmrsfgdstd</span></div>
+<div class="level3">• 소비자보호 우수사례 (<code>#/cscntr/csFncSupExmp</code>)<span class="tag tag-static">정적 /consumer/csfncsupexmp</span></div>
+<div class="level3">• 고객의소리 (<code>#/cscntr/csQna</code>)<span class="tag tag-static">정적 /consumer/csqna</span></div>
+<div class="level3">• CCM 소비자중심경영 (<code>#/cscntr/CsCcmInt</code>)<span class="tag tag-static">정적 /consumer/csccmint</span></div>
+<div class="level3">• 비대면 금융사고 책임분담 (<code>#/cscntr/CsNfFncAcidt</code>)<span class="tag tag-static">정적 /consumer/csnffncacidt</span></div>
+<div class="level2">소비자보호체계</div>
+<div class="level3">• 민원처리 진행절차 (<code>#/cscntr/csCvapDlng</code>)<span class="tag tag-static">정적 /consumer/cscvapdlng</span></div>
+<div class="level3">• 상품개발 진행절차 (<code>#/cscntr/csPdtDev</code>)<span class="tag tag-static">정적 /consumer/cspdtdev</span></div>
+<div class="level3">• 상품판매 내부준칙 (<code>#/cscntr/csPdtSalRule</code>)<span class="tag tag-static">정적 /consumer/cspdtsalrule</span></div>
+<div class="level2">소비자보호공시</div>
+<div class="level3">• 민원건수공시 (<code>#/Company/Disclosure?tab=complaints</code>)<span class="tag tag-move">공시실 탭으로 연결</span></div>
+<div class="level3">• 소비자보호 실태평가 (<code>#/Company/Disclosure?tab=evaluation</code>)<span class="tag tag-move">공시실 탭으로 연결</span></div>
+<div class="level2">소비자보호정보</div>
+<div class="level3">• 소비자권리 안내 (<code>#/cscntr/csFnViltCnCtrNtc</code>)<span class="tag tag-static">정적 /consumer/csfnviltcnctrntc</span></div>
+<div class="level3">• 금융사고예방 안내 (<code>#/cscntr/csFncLivgNtc1</code>)<span class="tag tag-static">정적 /consumer/csfnclivgntc1</span></div>
+<div class="level3">• 금융취약계층 안내 (<code>#/cscntr/csFncLivgNtc2</code>)<span class="tag tag-static">정적 /consumer/csfnclivgntc2</span></div>
+<div class="level3">• 금융생활정보 안내 (<code>#/cscntr/csFncLivgNtc3</code>)<span class="tag tag-static">정적 /consumer/csfnclivgntc3</span></div>
+<div class="level2">바로가기 카드: 민원처리 안내 (<code>#/cscntr/csCvapDlng</code>)<span class="tag tag-static">정적 /consumer/cscvapdlng</span></div>
+</div>
+<h3>회사소개 <span class="level-detail">링크 25개</span></h3>
+<div class="menu-tree">
+<div class="level1">주 메뉴 → 회사소개 (<code>#/Company/CoMn</code>)</div>
+<div class="level2">회사정보</div>
+<div class="level2">회사정보</div>
+<div class="level3">• CEO인사말 (<code>#/Company/Introduce/CoReprCeo</code>)</div>
+<div class="level3">• 통합 안내 (<code>#/Company/Merger</code>)</div>
+<div class="level3">• 연혁 (<code>#/Company/Introduce/CoHis</code>)</div>
+<div class="level3">• 비전 (<code>#/Company/Introduce/CoFv</code>)</div>
+<div class="level3">• 아이덴티티 (<code>#/Company/Introduce/CoBrnd</code>)</div>
+<div class="level3">• 캐릭터 (<code>#/Company/Introduce/CoCha</code>)</div>
+<div class="level2">ESG</div>
+<div class="level3">• ESG (<code>#/Company/ESG/CoSusmEsg</code>)</div>
+<div class="level3">• ESG경영원칙/전략 (<code>#/Company/ESG/CoSusmEsgPly</code>)</div>
+<div class="level3">• 지속가능경영 보고서 (<code>#/Company/ESG/CoSusmRpt</code>)</div>
+<div class="level3">• 사회공헌공시 (<code>#/Company/Disclosure?tab=social</code>)<span class="tag tag-move">공시실 탭으로 연결</span></div>
+<div class="level3">• 수호천사봉사단 (<code>#/Company/ESG/CoCtbSvc</code>)</div>
+<div class="level2">윤리경영</div>
+<div class="level2">윤리경영</div>
+<div class="level3">• 윤리강령 (<code>#/Company/Ethics/CoCoe</code>)</div>
+<div class="level3">• 행동강령 (<code>#/Company/Ethics/CoCond</code>)</div>
+<div class="level3">• 부정비리제보 (<code>#/Company/Ethics/CoFradPrvd</code>)</div>
+<div class="level3">• 정보교류차단 (<code>#/Company/Ethics/CoInExBa</code>)</div>
+<div class="level3">• 공정거래자율준수 프로그램 (<code>#/Company/Ethics/CoFvPgm</code>)</div>
+<div class="level3">• 공정거래자율준수 운영현황 (<code>#/Company/Ethics/CoFvOpgrPcnd</code>)</div>
+<div class="level2">IR</div>
+<div class="level3">• 경영정보 (<code>#/Company/Ir/CoMgmtInf</code>)</div>
+<div class="level3">• 신용등급 (<code>#/Company/Ir/CoCrGrdeDmst</code>)</div>
+<div class="level3">• 공시실 (<code>#/Company/Disclosure</code>)</div>
+<div class="level2">인재채용</div>
+<div class="level2">인재채용</div>
+<div class="level3">• 인사제도 (<code>#/Company/Recruit/CoPaffSys</code>)</div>
+<div class="level3">• 직무소개 (<code>#/Company/Recruit/CoOfdyMgmt</code>)</div>
+<div class="level3">• 채용공고 (<code>#/Company/Recruit/CoAdpLst</code>)</div>
+<div class="level2">인재개발원</div>
+<div class="level3">• 인재개발원 소개 (<code>#/Company/Institution/CoHrNtc</code>)</div>
+<div class="level3">• 시설안내 (<code>#/Company/Institution/CoHrFctEdun</code>)</div>
+<div class="level2">바로가기 카드: 회사소개 홈 (<code>#/Company/CoMn</code>)</div>
+</div>
+</div>
+<div id="screens" class="section"><h2>메뉴 밖 주요 화면</h2>
+<table><thead><tr><th>화면</th><th>주소</th><th>들어오는 곳</th></tr></thead><tbody>
+<tr><td><strong>홈</strong></td><td><code>#/Mn</code> (또는 <code>/</code>)</td><td>로고</td></tr>
+<tr><td><strong>로그인</strong></td><td><code>#/Lgn?next=…</code></td><td>머리줄 로그인, 로그인 필요 화면</td></tr>
+<tr><td><strong>상품 목록</strong></td><td><code>#/Good/Products</code> (<code>?category=</code>, <code>?department=loan|pension</code>)</td><td>상품 메뉴</td></tr>
+<tr><td><strong>보험상품 상세</strong></td><td><code>#/Good/Products/Detail?id=…</code>, 정적 <code>/products/&lt;코드&gt;</code></td><td>상품 카드</td></tr>
+<tr><td><strong>내게 맞는 보험 찾기</strong></td><td><code>#/Good/Finder</code></td><td>상품 메뉴 패널의 바로가기 아래 링크</td></tr>
+<tr><td><strong>고객지원 첫 화면</strong></td><td><code>#/cscntr</code></td><td>고객지원 주 메뉴</td></tr>
+<tr><td><strong>소비자보호 첫 화면</strong></td><td><code>#/fcl</code></td><td>소비자보호 주 메뉴</td></tr>
+<tr><td><strong>회사소개 홈</strong></td><td><code>#/Company/CoMn</code></td><td>머리줄 보조 링크</td></tr>
+<tr><td><strong>공시실</strong></td><td><code>#/Company/Disclosure?tab=…</code></td><td>머리줄 보조 링크, 퇴직연금·소비자보호공시 메뉴</td></tr>
+<tr><td><strong>통합 안내</strong></td><td><code>#/Company/Merger</code></td><td>회사정보 메뉴</td></tr>
+<tr><td><strong>온라인 가입</strong></td><td><code>#/signup/…</code></td><td>온라인보험 상세의 보험료 계산 → “이 조건으로 가입하기”</td></tr>
+<tr><td><strong>약관·방침</strong></td><td><code>#/Policy/…</code></td><td>푸터</td></tr>
+<tr><td><strong>질문 모음</strong></td><td><code>/faq</code>, <code>/faq/&lt;id&gt;</code></td><td>고객지원 FAQ 답 아래 링크, 검색엔진</td></tr>
+<tr><td><strong>콘텐츠 관리</strong></td><td><code>#/admin/content</code></td><td>직원 전용. 메뉴에 없음</td></tr>
+</tbody></table></div>
+<div id="static" class="section"><h2>정적 페이지</h2>
+<p>아래 주소는 빌드할 때 Chrome으로 미리 그려 <code>dist/&lt;경로&gt;/index.html</code>로 저장합니다. JS를 실행하지 않는 검색엔진·AI 크롤러도 본문을 읽을 수 있고, 모두 <code>sitemap.xml</code>과 <code>llms.txt</code>에 실립니다.</p>
+<table><thead><tr><th>종류</th><th>주소</th><th>쪽수</th><th>같은 내용의 해시 화면</th></tr></thead><tbody>
+<tr><td>상품</td><td><code>/products/&lt;코드&gt;</code></td><td>48</td><td><code>#/Good/Products/Detail?id=…</code></td></tr>
+<tr><td>질문 모음</td><td><code>/faq</code></td><td>1</td><td>없음 (정적 전용)</td></tr>
+<tr><td>질문</td><td><code>/faq/&lt;id&gt;</code></td><td>186</td><td>고객지원 FAQ의 해당 질문</td></tr>
+<tr><td>소비자보호 모음</td><td><code>/consumer</code></td><td>1</td><td><code>#/fcl</code></td></tr>
+<tr><td>소비자보호</td><td><code>/consumer/&lt;slug&gt;</code></td><td>13</td><td>메뉴 구조에서 <span class="tag tag-static">정적</span> 표시한 화면. slug는 해시 주소 마지막 마디의 소문자입니다.</td></tr>
+</tbody></table>
+<p>소비자보호 메뉴 15개 중 민원건수공시·소비자보호 실태평가 2개는 공시실 탭으로 연결되므로 정적 페이지가 없습니다.</p></div>
+<div id="login" class="section"><h2>로그인 필요 화면</h2>
+<p>아래 7개 화면은 데모 로그인이 필요합니다(<code>demoSession.js</code>의 <code>demoServiceRoutes</code>). 로그인 전에는 “로그인 후 이용해 주세요.” 안내와 로그인 버튼을 보여 주고, 로그인하면 원래 화면으로 돌아옵니다. 로그인 상태는 브라우저 탭의 <code>sessionStorage</code>에만 남습니다.</p>
+<table><thead><tr><th>화면</th><th>주소</th></tr></thead><tbody>
+<tr><td>My 홈</td><td><code>#/MyTyli</code></td></tr>
+<tr><td>내 계약 조회</td><td><code>#/indvins/myCtrLst</code></td></tr>
+<tr><td>보험료 납입</td><td><code>#/indvins/premDpsCtr</code></td></tr>
+<tr><td>보험금 청구</td><td><code>#/indvins/acctClapdClmNtc</code></td></tr>
+<tr><td>청구 진행 조회</td><td><code>#/indvins/acctClapdClmPcndSlc</code></td></tr>
+<tr><td>미수령 보험금</td><td><code>#/indvins/srdrRfDfmtCtrSlc</code></td></tr>
+<tr><td>계약대출 신청</td><td><code>#/inscntr/insCtLonCtrGen</code></td></tr>
+</tbody></table>
+<p>그 밖의 화면(상품, 내게 맞는 보험 찾기, 온라인 가입 단계, 고객지원, 소비자보호, 회사소개)은 로그인 없이 열립니다. 콘텐츠 관리는 별도 직원 계정으로 로그인합니다.</p></div>
+<div id="footer" class="section"><h2>푸터</h2>
+<table><thead><tr><th>줄</th><th>내용</th><th>주소</th></tr></thead><tbody>
+<tr><td>펼침 줄</td><td><strong>개인정보</strong> (+ 누르면 펼침): 고객정보 취급방침 · 고객권리안내문 · 영상정보처리기기 운영관리 · 개인신용정보 이용·제공 현황 · 그룹사 고객정보 제공 현황</td><td><code>#/Policy/privacy</code> · <code>rights</code> · <code>cctv</code> · <code>credit-use</code> · <code>group</code></td></tr>
+<tr><td></td><td><strong>약관정책</strong> (+ 누르면 펼침): 홈페이지 이용약관 · 전자금융거래서비스이용약관 · 전자금융거래기본약관</td><td><code>#/Policy/terms</code> · <code>efin-service</code> · <code>efin-basic</code></td></tr>
+<tr><td></td><td><strong>온라인 보험</strong> ›</td><td><code>#/Good/Products?category=인터넷보험</code></td></tr>
+<tr><td></td><td><strong>인재개발원</strong> ›</td><td><code>#/Company/Institution/CoHrNtc</code></td></tr>
+<tr><td>연락처</td><td>콜센터 1577-1004 (평일 09:00~18:00) · 퇴직연금 1899-4707 (평일 09:00~17:00) · 해외문의 82-2-2047-2000</td><td><code>tel:</code> 링크</td></tr>
+<tr><td>정책 링크</td><td>개인정보처리방침(굵게) · 신용정보활용체제 · 공시실 · 민원처리 안내 · 지점안내</td><td><code>#/Policy/privacy</code> · <code>#/Policy/credit-system</code> · <code>#/Company/Disclosure</code> · <code>#/cscntr/csCvapDlng</code> · <code>#/cscntr/csBrOfcInq</code></td></tr>
+<tr><td>그룹</td><td>우리금융그룹 로고 · “우리금융그룹 사이트로 이동” (새 창)</td><td><code>https://www.woorifg.com</code></td></tr>
+<tr><td>주소줄</td><td>주소 · 사업자등록번호 · © 우리라이프 (실제 값은 회사 자료에서 받음)</td><td></td></tr>
+</tbody></table>
+<p>약관·방침 문서(<code>#/Policy/…</code>)는 우리라이프 원문을 받기 전까지 이름과 자리만 있는 임시 문서입니다.</p></div>
+<div id="redirects" class="section"><h2>기존 주소 연결</h2>
+<table><thead><tr><th>항목</th><th>개수</th><th>설명</th></tr></thead><tbody>
+<tr><td>연결한 기존 주소</td><td>584</td><td><code>source-data/redirects/redirect-map.csv</code> (열: old_url, new_path, match_type, source, note)</td></tr>
+<tr><td>그중 ABL생명 주소</td><td>144</td><td><code>abllife.co.kr</code> 주소</td></tr>
+<tr><td>옮길 곳 미정</td><td>305</td><td><code>source-data/redirects/unmapped.csv</code></td></tr>
+</tbody></table>
+<table><thead><tr><th>match_type</th><th>개수</th><th>뜻</th></tr></thead><tbody>
+<tr><td><code>exact</code></td><td>435</td><td>같은 내용의 새 주소로 1:1 연결</td></tr>
+<tr><td><code>code</code></td><td>80</td><td>상품 코드로 찾은 새 상품 주소</td></tr>
+<tr><td><code>fallback</code></td><td>69</td><td>1:1 대상이 없어 가장 가까운 목록·분류로 연결 (예: ABL 인터넷보험 → 상품 목록 인터넷보험 분류)</td></tr>
+</tbody></table></div>
+<div id="routing" class="section"><h2>주소 방식</h2>
+<p>사이트는 Vue 앱 하나이며 주소의 <code>#</code> 뒷부분으로 화면을 고릅니다(예: <code>/#/Good/Products</code>). 정적 페이지 주소(<code>/products/…</code>, <code>/faq/…</code>, <code>/consumer/…</code>)로 들어오면 미리 그린 HTML이 먼저 보이고, 앱이 같은 화면을 이어받습니다. 실제 도메인이 정해지기 전이라 사이트맵·canonical 주소는 임시값 <code>https://www.woorilife.example</code>입니다(<code>frontend/src/productPages.js</code>의 <code>siteUrl</code>).</p>
+<p>빌드·검증 절차와 수치는 같은 폴더의 <code>REPRODUCTION_GUIDE.md</code>를 따릅니다.</p></div>
+<p style="text-align:center;color:#999;font-size:12px;margin-top:40px;padding-top:20px;border-top:1px solid #ddd;">마지막 업데이트: 2026-11-23 (기준 커밋 7a027d1) | 우리라이프 정보 구조 문서</p>
+</body>
+</html>

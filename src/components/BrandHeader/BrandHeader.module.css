@@ -1,0 +1,231 @@
+/* DS c-BrandHeader: PC 높이 80px, 로고 168px, 주 메뉴 18px 굵게, 화면 위에 붙고 밝은 반투명 배경 + blur 16px */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  isolation: isolate;
+  color: var(--text-strong);
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #f7fbfda6;
+  border-bottom: 1px solid #123f6d12;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  min-height: 80px;
+  width: var(--brand-container);
+  margin: auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* 로고 높이: 원래 로고(폭 168·144·120·100px)와 같은 심볼 크기가 되도록 높이 42·36·30·25px로 맞춘다 (docs/gaps.md 43) */
+.logo img {
+  display: block;
+  width: auto;
+  height: 42px;
+}
+
+/* 주 메뉴: 남은 폭 가운데. 항목은 머리줄 높이 전체를 차지해 포인터가 패널로 내려가는 동안 펼침을 유지한다 */
+.nav {
+  align-self: stretch;
+  display: flex;
+  justify-content: center;
+}
+
+.navList {
+  display: flex;
+  gap: clamp(20px, 2.5vw, 36px);
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-size: var(--fs-body-lg);
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.navLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* 현재 메뉴·펼친 메뉴 이름은 파랑 */
+.navLink[aria-current],
+.navLink[aria-expanded='true'] {
+  color: var(--blue);
+}
+
+/* 펼친 메뉴 패널: 머리줄 바로 아래 화면 폭 전체의 흰 판 */
+.panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  background: var(--page);
+  border-top: 1px solid var(--gray-200);
+  box-shadow: 0 24px 48px #123f6d14;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.utilLink,
+.accountLink {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: var(--radius-control);
+  font-size: var(--fs-caption);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color var(--dur-hover) var(--ease-standard);
+}
+
+.utilLink {
+  padding: 0 10px;
+  color: var(--text-body);
+  font-weight: 600;
+}
+
+.utilLink:hover {
+  background: #eef6fb;
+  color: var(--text-strong);
+}
+
+.utilLink[aria-current] {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.accountLink {
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.accountLink:hover {
+  background: #eef6fb;
+}
+
+.assistant {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--blue);
+  border-radius: var(--radius-control);
+  background: var(--blue);
+  color: var(--on-blue);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-hover) var(--ease-standard);
+}
+
+.assistant:hover {
+  background: var(--blue-strong);
+  border-color: var(--blue-strong);
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.iconButton:hover {
+  background: #eef6fb;
+}
+
+/* 헤더·현재 위치 링크는 2px 포커스 선 */
+.header :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* 1024–1199px: 로고 144px */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .inner { gap: 12px; }
+  .logo img { height: 36px; }
+  .navList { gap: 20px; }
+  .utilLink { padding: 0 6px; }
+  .accountLink { padding: 0 8px; }
+  .tools { gap: 4px; }
+}
+
+/* 1023px 이하: 높이 72px·로고 120px, 가로 주 메뉴와 회사소개·공시실 보조 링크 숨김. 햄버거·로그인·AI 상담원은 남긴다 */
+@media (max-width: 1023px) {
+  .inner {
+    display: flex;
+    flex-wrap: nowrap;
+    min-height: 72px;
+    gap: 8px;
+    padding-block: 8px;
+  }
+  .logo img { height: 30px; }
+  .nav { display: none; }
+  .tools { gap: 4px; margin-left: auto; }
+  .utilLink { display: none; }
+  .accountLink { padding: 0 8px; }
+  .assistant { padding: 0 8px; font-size: 13px; }
+}
+
+/* 359px 이하: 로고 100px */
+@media (max-width: 359px) {
+  .logo img { height: 25px; }
+  .tools { gap: 2px; }
+  .assistant { padding: 0 6px; }
+  .accountLink { padding: 0 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .utilLink, .accountLink, .assistant { transition: none; }
+}

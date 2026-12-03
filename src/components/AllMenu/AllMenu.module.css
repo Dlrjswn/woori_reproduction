@@ -1,0 +1,283 @@
+/* DS c-BrandHeader "HomeMenu.vue" — 1023px 이하 전체 화면, 1024px 이상 가운데 카드 */
+
+.menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--page);
+  color: var(--text-strong);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.menu::backdrop {
+  background: #0f172a99;
+}
+
+.menu :focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.menu:focus-visible {
+  outline: none;
+}
+
+.inner {
+  padding: 8px 20px 24px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.heading {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-body);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--gray-100);
+  color: var(--text-strong);
+}
+
+.desktop {
+  display: none;
+}
+
+/* ── 1023px 이하: 분류별 펼침 ── */
+.mobileSection {
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.mobileSection h3 {
+  margin: 0;
+}
+
+.mobileToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-strong);
+  font-size: var(--fs-body);
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mobileToggle[aria-expanded='true'] {
+  color: var(--blue);
+}
+
+.mobileChevron {
+  transition: transform var(--dur-art) var(--ease-standard);
+}
+
+.mobileToggle[aria-expanded='true'] .mobileChevron {
+  transform: rotate(180deg);
+}
+
+.mobileContent {
+  padding: 0 8px 12px;
+}
+
+.mobileContent[hidden] {
+  display: none;
+}
+
+.mobileHome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  color: var(--blue);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* ── 1024px 이상: 가운데 카드 min(1024px, 100vw − 64px) × min(780px, 100dvh − 80px), 모서리 24px ── */
+@media (min-width: 1024px) {
+  .menu {
+    width: min(1024px, 100vw - 64px);
+    height: min(780px, 100dvh - 80px);
+    margin: auto;
+    border-radius: 24px;
+    box-shadow: var(--shadow-3);
+    overflow: hidden;
+  }
+
+  .inner {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100%;
+    padding: 0;
+  }
+
+  .top {
+    min-height: 0;
+    margin: 0;
+    padding: 28px 28px 20px 40px;
+    border-bottom: 0;
+  }
+
+  .heading {
+    font-size: 24px;
+  }
+
+  .close {
+    width: 48px;
+    height: 48px;
+  }
+
+  .desktop {
+    display: grid;
+    grid-template-columns: 152px minmax(0, 1fr);
+    gap: 40px;
+    min-height: 0;
+    padding-left: 40px;
+  }
+
+  .mobileList {
+    display: none;
+  }
+
+  .nav ul {
+    margin: 0;
+    padding: 4px 0 0;
+  }
+
+  .nav li + li {
+    margin-top: 8px;
+  }
+
+  .nav button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--text-strong);
+    font-size: var(--fs-body-lg);
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--dur-hover) ease, color var(--dur-hover) ease;
+  }
+
+  .nav button:hover {
+    background: var(--gray-100);
+  }
+
+  /* 고른 항목: 파랑 굵은 글자. 바탕은 실제 캡처·사이트 CSS의 gray-100 (DS 글은 surface, docs/gaps.md) */
+  .nav button[aria-current='true'] {
+    background: var(--gray-100);
+    color: var(--blue);
+  }
+
+  .scroll {
+    position: relative;
+    min-height: 0;
+    padding: 0 40px 48px 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+
+  .section + .section {
+    margin-top: 56px;
+  }
+
+  /* 마지막 분류도 맨 위까지 올라와 왼쪽 선택과 맞도록 */
+  .section:last-of-type {
+    min-height: 100%;
+  }
+
+  /* 분류마다 굵은 제목과 ›(누르면 그 분류 첫 화면), 아래 1px 선.
+     크기는 실제 캡처·사이트 CSS의 24px (DS 글은 22px, docs/gaps.md) */
+  .section h3 {
+    margin: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .section h3 a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    color: var(--text-strong);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .section h3 a svg {
+    color: var(--text-body);
+  }
+
+  .section h3 a:hover,
+  .section h3 a:hover svg {
+    color: var(--blue);
+  }
+
+  .fade {
+    position: sticky;
+    bottom: -48px;
+    height: 32px;
+    margin-top: -32px;
+    background: linear-gradient(#fff0, #fff);
+    pointer-events: none;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobileChevron,
+  .nav button {
+    transition: none;
+  }
+}

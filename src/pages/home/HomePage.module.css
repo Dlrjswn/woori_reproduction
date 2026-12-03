@@ -1,0 +1,772 @@
+/*
+ * DS page-home 본문 구역 (HomePage.vue 실제 CSS 기준, 색은 DS 색 이름으로).
+ * 본문 최대 1232px. 업무 PC 6열·간격 16px·높이 164px 이상 / 1000px 이하 3열 / 600px 이하 간격 8px·높이 120px 이상.
+ */
+.page {
+  background: var(--page);
+}
+
+.below {
+  --block-heading: 40px;
+  position: relative;
+  isolation: isolate;
+  width: var(--brand-container);
+  margin: 0 auto;
+  padding-bottom: 96px;
+}
+
+.block {
+  padding: 56px 0 0;
+}
+
+.block h2 {
+  margin: 0 0 20px;
+  font-size: var(--fs-title);
+  font-weight: 700;
+  line-height: var(--lh-title);
+}
+
+.blockHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.blockHead a {
+  color: var(--text-body);
+  font-size: var(--fs-label);
+  text-decoration: none;
+}
+
+.blockHead a:hover {
+  color: var(--text-strong);
+}
+
+/* ── 업무 타일 ── */
+.tasksBlock {
+  padding-top: 40px;
+}
+
+.tasks {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  transition:
+    opacity 400ms ease,
+    translate 400ms var(--ease-standard);
+}
+
+.tasks.isPending {
+  opacity: 0;
+  translate: 0 20px;
+  transition: none;
+}
+
+.tasks a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 100%;
+  min-height: 164px;
+  padding: 24px 12px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--text-strong);
+  font-size: var(--fs-body-lg);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-hover) ease,
+    transform var(--dur-hover) var(--ease-standard);
+}
+
+.tasks a:hover {
+  background: var(--gray-100);
+  transform: translateY(-2px);
+}
+
+.tasks img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+/* 로그인 뒤 업무 알림: 줄을 더하지 않고 타일 아래 여백에 둔다(타일 높이 그대로) */
+.tasks.hasNotes a {
+  padding-top: 12px;
+  padding-bottom: 36px;
+}
+
+.taskNote {
+  position: absolute;
+  right: 8px;
+  bottom: 12px;
+  left: 8px;
+  overflow: hidden;
+  color: var(--blue);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ── 상품: 화면 끝까지 회색 바탕 ── */
+.picksBlock {
+  position: relative;
+  margin-top: 56px;
+  padding: 56px 0 64px;
+}
+
+.picksBlock::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background: var(--gray-100);
+}
+
+.picksBlock + .block {
+  padding-top: 72px;
+}
+
+.picksHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 28px;
+}
+
+.picksHead > a {
+  flex: none;
+  padding-bottom: 6px;
+  color: var(--text-body);
+  font-size: var(--fs-label);
+  text-decoration: none;
+}
+
+.picksHead > a:hover {
+  color: var(--text-strong);
+}
+
+.productTabs {
+  display: flex;
+  gap: 32px;
+}
+
+.productTabs button {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-body);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transition: color var(--dur-hover) ease;
+}
+
+.productTabs button[aria-selected='true'] {
+  color: var(--text-strong);
+}
+
+.productTabs button[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: -10px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.picks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.picks a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-card);
+  background: var(--page);
+  color: var(--text-strong);
+  text-decoration: none;
+  transition:
+    transform var(--dur-hover) ease,
+    box-shadow var(--dur-hover) ease;
+}
+
+.picks a:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-2);
+}
+
+.pickArt {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.5;
+  background: var(--art-color);
+}
+
+.pickArt img {
+  width: 60%;
+  height: 78%;
+  object-fit: contain;
+}
+
+/* 캡처 기준 분류 줄 높이 약 17px (글자 14px) */
+.pickMeta {
+  margin: 16px 20px 4px;
+  color: var(--text-body);
+  font-size: var(--fs-caption);
+  line-height: 1.2;
+}
+
+.picks b {
+  margin: 0 20px 20px;
+  font-size: var(--fs-body-lg);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* ── 질문 안내 ── */
+.qa h2 {
+  margin-bottom: 28px;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.support {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 32px;
+  border-top: 1px solid var(--gray-200);
+}
+
+.support li {
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.support a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 80px;
+  padding: 18px 0;
+  color: var(--text-strong);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--dur-hover) ease;
+}
+
+.support a:hover {
+  color: var(--blue);
+}
+
+.support a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.support img {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.support a span {
+  margin-left: auto;
+  color: var(--text-faint);
+  font-size: 24px;
+}
+
+/* ── 회사소개 ── */
+.company {
+  position: relative;
+  overflow: hidden;
+  margin-top: 64px;
+  border-radius: var(--radius-hero);
+  background: var(--main-900);
+  isolation: isolate;
+}
+
+.company img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.company::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #061423e6 0%, #0c2a48b3 45%, #0c2a4800 80%);
+}
+
+.companyCopy {
+  max-width: 640px;
+  padding: 64px 56px;
+  color: #fff;
+}
+
+.company h2 {
+  margin: 0 0 16px;
+  font-size: var(--block-heading);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.company p {
+  margin: 0 0 28px;
+  color: #ffffffd9;
+  font-size: var(--fs-body-lg);
+  line-height: 1.6;
+}
+
+.company a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--text-strong);
+  font-size: var(--fs-body);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.company a:hover {
+  background: var(--surface-blue);
+}
+
+/* 어두운 바탕 위 초점은 흰 테두리 */
+.company a:focus-visible {
+  outline-color: #fff;
+}
+
+/* ── 통합 안내 ── */
+.mfaqHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 28px;
+}
+
+.mfaq h2 {
+  margin: 0;
+}
+
+.mfaqTools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.mfaqTools > a {
+  margin-right: 12px;
+  color: var(--text-body);
+  font-size: var(--fs-label);
+  text-decoration: none;
+}
+
+.mfaqTools > a:hover {
+  color: var(--text-strong);
+}
+
+.mfaqNav {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--gray-200);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--text-strong);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-hover) ease,
+    background-color var(--dur-hover) ease,
+    color var(--dur-hover) ease;
+}
+
+.mfaqNav:hover:not(:disabled) {
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+.mfaqNav:disabled {
+  color: var(--line);
+  cursor: default;
+}
+
+.mfaqRow {
+  --gap: 12px;
+  display: flex;
+  gap: var(--gap);
+  margin: -8px;
+  padding: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 8px;
+  scrollbar-width: none;
+}
+
+.mfaqRow::-webkit-scrollbar {
+  display: none;
+}
+
+.mfaqRow li {
+  flex: none;
+  width: calc((100% - 3 * var(--gap)) / 3.6);
+  scroll-snap-align: start;
+}
+
+.mfaqRow a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px 24px 20px;
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text-strong);
+  text-decoration: none;
+  transition:
+    background-color var(--dur-hover) ease,
+    transform var(--dur-hover) var(--ease-standard);
+}
+
+.mfaqRow a:hover {
+  background: var(--gray-100);
+  transform: translateY(-2px);
+}
+
+.mfaqCat {
+  color: var(--blue);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.mfaqRow b {
+  display: -webkit-box;
+  margin: 8px 0;
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.mfaqA {
+  display: -webkit-box;
+  margin-bottom: 20px;
+  overflow: hidden;
+  color: var(--text-body);
+  font-size: var(--fs-label);
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.mfaqGo {
+  display: grid;
+  place-items: center;
+  align-self: flex-end;
+  width: 32px;
+  height: 32px;
+  margin-top: auto;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--text-strong);
+  transition:
+    color var(--dur-hover) ease,
+    transform var(--dur-hover) ease;
+}
+
+.mfaqRow a:hover .mfaqGo {
+  color: var(--blue);
+  transform: translateX(2px);
+}
+
+.mfaqBar {
+  display: none;
+  position: relative;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--gray-200);
+}
+
+.mfaqBar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--vis, 0.3) * 100%);
+  border-radius: inherit;
+  background: var(--text-body);
+  transform: translateX(calc(var(--pos, 0) * (1 / var(--vis, 0.3) - 1) * 100%));
+  transition: transform 120ms linear;
+}
+
+/* ── 소식 ── */
+.notices ul {
+  border-top: 2px solid var(--text-strong);
+}
+
+.notices li + li {
+  border-top: 1px solid var(--gray-200);
+}
+
+.notices ul a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 64px;
+  padding: 12px 4px;
+  color: var(--text-strong);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.notices ul a:hover span {
+  color: var(--blue);
+}
+
+.notices ul span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.notices time {
+  flex: none;
+  color: var(--text-body);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1000px) {
+  .support,
+  .tasks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .picks {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .below {
+    padding-bottom: 80px;
+  }
+}
+
+@media (max-width: 700px) {
+  .support {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+  }
+
+  .support a {
+    gap: 10px;
+    min-height: 72px;
+    font-size: var(--fs-label);
+  }
+}
+
+@media (max-width: 600px) {
+  .below {
+    --block-heading: 28px;
+    padding-bottom: 64px;
+  }
+
+  .qa h2 {
+    font-size: 24px;
+  }
+
+  .mfaqHead {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-bottom: 20px;
+  }
+
+  .mfaqNav {
+    display: none;
+  }
+
+  .mfaqTools > a {
+    margin: 0;
+  }
+
+  .mfaqRow {
+    margin-inline: -20px;
+    padding-inline: 20px;
+    scroll-padding-inline: 20px;
+  }
+
+  .mfaqRow li {
+    width: calc((100% - var(--gap)) / 1.25);
+  }
+
+  .mfaqRow a {
+    padding: 22px 20px 18px;
+  }
+
+  .mfaqBar {
+    display: block;
+    margin-top: 16px;
+  }
+
+  .tasks {
+    gap: 8px;
+  }
+
+  .tasks a {
+    gap: 10px;
+    min-height: 120px;
+    padding: 16px 4px;
+    font-size: var(--fs-body);
+    letter-spacing: -0.02em;
+  }
+
+  .tasks img {
+    width: 52px;
+    height: 52px;
+  }
+
+  .tasks.hasNotes a {
+    gap: 6px;
+    padding-top: 8px;
+    padding-bottom: 28px;
+  }
+
+  .taskNote {
+    right: 4px;
+    bottom: 8px;
+    left: 4px;
+    font-size: var(--fs-note);
+    line-height: 16px;
+  }
+
+  .picks {
+    gap: 12px;
+  }
+
+  .pickMeta {
+    margin: 12px 14px 2px;
+  }
+
+  .picks b {
+    margin: 0 14px 16px;
+    font-size: var(--fs-body);
+  }
+
+  .picksHead {
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .productTabs {
+    gap: 20px;
+  }
+
+  .productTabs button {
+    font-size: var(--fs-title);
+  }
+
+  .companyCopy {
+    padding: 40px 24px;
+  }
+
+  .company h2 {
+    font-size: var(--fs-title);
+  }
+
+  .company p {
+    font-size: var(--fs-body);
+  }
+
+  .company::before {
+    background: linear-gradient(180deg, #061423f2 0%, #0c2a48d9 55%, #0c2a4866 100%);
+  }
+
+  .company img {
+    object-position: 70% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tasks,
+  .tasks a,
+  .picks a,
+  .support a,
+  .mfaqRow a,
+  .mfaqGo,
+  .mfaqBar i {
+    transition: none;
+  }
+
+  .tasks a:hover,
+  .picks a:hover,
+  .mfaqRow a:hover,
+  .mfaqRow a:hover .mfaqGo {
+    transform: none;
+  }
+}
+
+/* 누름 영역 44px 이상 (DS "일반 메뉴·링크는 44px"): 글자 링크·분야 탭은 겉모양을 그대로 두고
+   보이지 않는 덮개로 누를 곳만 넓힌다. docs/qa.md */
+.picksHead > a,
+.mfaqTools > a,
+.blockHead a,
+.productTabs button {
+  position: relative;
+}
+
+.picksHead > a::before,
+.mfaqTools > a::before,
+.blockHead a::before,
+.productTabs button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -4px;
+  left: -4px;
+  min-height: 44px;
+  height: 100%;
+  transform: translateY(-50%);
+}

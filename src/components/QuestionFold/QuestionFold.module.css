@@ -1,0 +1,72 @@
+/* DS c-QuestionFold: 줄은 위아래 line 1px, 접힌 높이 64px 이상, 답 16px/1.8 text-body-strong, 출처 note 13px text-body */
+.fold {
+  border-bottom: 1px solid var(--line);
+}
+
+.fold:first-of-type {
+  border-top: 1px solid var(--line);
+}
+
+.fold summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 64px;
+  padding: 12px 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.fold summary h3 {
+  font-size: var(--fs-fold-title);
+  font-weight: 600;
+  line-height: var(--lh-fold-title);
+}
+
+.fold summary > span {
+  flex: none;
+  color: var(--text-body);
+  font-size: 24px;
+  line-height: 1;
+  transition: transform var(--dur-fold);
+}
+
+.fold[open] {
+  padding-bottom: 24px;
+}
+
+.fold[open] summary h3 {
+  color: var(--blue);
+}
+
+.fold[open] summary > span {
+  transform: rotate(45deg);
+}
+
+.answer {
+  color: var(--text-body-strong);
+  font-size: var(--fs-body);
+  line-height: var(--lh-answer);
+}
+
+.source {
+  margin-top: 12px;
+  color: var(--text-body);
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+}
+
+.source a {
+  color: var(--blue);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold summary > span {
+    transition: none;
+  }
+}
